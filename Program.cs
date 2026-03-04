@@ -44,15 +44,22 @@ namespace _10__04
                         }
                         break;
                     case 2:
-                        Console.WriteLine("ingrese el codigo de la ciudad que desea ver");
-                        int.TryParse(Console.ReadLine(),out codigo);
-                        if (postal.ContainsKey(codigo))
+                        bool validar=false;
+                        while (validar != true)
                         {
-                            Console.WriteLine("la ciudad es:" + postal[codigo]);
-                        }
-                        else
-                        {
-                            Console.WriteLine("ingrese valor valido");
+
+
+                            Console.WriteLine("ingrese el codigo de la ciudad que desea ver");
+                            int.TryParse(Console.ReadLine(), out codigo);
+                            if (postal.ContainsKey(codigo))
+                            {
+                                Console.WriteLine("la ciudad es:" + postal[codigo]);
+                                validar = true;
+                            }
+                            else
+                            {
+                                Console.WriteLine("ingrese valor valido");
+                            }
                         }
                         break;
                     default:
