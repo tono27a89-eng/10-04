@@ -46,9 +46,14 @@ namespace _10__04
                     case 2:
                         Console.WriteLine("ingrese el codigo de la ciudad que desea ver");
                         int.TryParse(Console.ReadLine(),out codigo);
-                        Console.WriteLine("la ciudad es:" + postal[codigo]);
-
-
+                        if (postal.ContainsKey(codigo))
+                        {
+                            Console.WriteLine("la ciudad es:" + postal[codigo]);
+                        }
+                        else
+                        {
+                            Console.WriteLine("ingrese valor valido");
+                        }
                         break;
                     default:
                         Console.WriteLine("ingrese valor valido");
