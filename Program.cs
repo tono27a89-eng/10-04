@@ -10,6 +10,7 @@ namespace _10__04
     {
         static void Main(string[] args)
         {
+            Console.WriteLine("Cree un diccionario de tipo int, string y agregue 5 ciudades con su respectivo código. Luego muestre una ciudad usando su clave.");
             do
             {
                 Console.WriteLine("1. ingresar estudiante");
