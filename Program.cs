@@ -11,40 +11,42 @@ namespace _10__04
         static void Main(string[] args)
         {
             Console.WriteLine("Cree un diccionario de tipo int, string y agregue 5 ciudades con su respectivo código. Luego muestre una ciudad usando su clave.");
+           Dictionary<int,string>postal=new Dictionary<int,string>();
+            int opcion;
+            int codigo;
+            string ciudad;
             do
             {
-                Console.WriteLine("1. ingresar estudiante");
-                Console.WriteLine("2. ver estudiantes");
+                Console.WriteLine("1. ingresar ciudad");
+                Console.WriteLine("2. ver ciudad");
                 Console.WriteLine("0. salir");
                 int.TryParse(Console.ReadLine(), out opcion);
                 switch (opcion)
                 {
                     case 1:
-
-
-
-
-                        Console.WriteLine($"Ingrese nombre de estudiantes");
-                        nombre = Console.ReadLine();
-                        if (estudiantes.ContainsKey(nombre))
+                        for (int i = 0; i < 5; i++)
                         {
-                            Console.WriteLine("nombre ya ingresado ingrese otro");
+                            Console.WriteLine($"Ingrese codigo de la ciudad No. {i+1} de 5");
+                            int.TryParse(Console.ReadLine(), out codigo);
+                            if (postal.ContainsKey(codigo))
+                            {
+                                Console.WriteLine("codigo ya ingresado");
+                                i--;
 
+                            }
+                            else
+                            {
+                                Console.WriteLine("ingrese nombre de ciudad:");
+                                ciudad= Console.ReadLine();
+                                postal.Add(codigo, ciudad);
 
+                            }
                         }
-                        else
-                        {
-                            Console.WriteLine("ingrese notas:");
-                            double.TryParse(Console.ReadLine(), out notas);
-                            estudiantes.Add(nombre, notas);
-
-                        }
-
                         break;
                     case 2:
-                        Console.WriteLine("ingrese el nombre que desea ver notas");
-                        nombre = Console.ReadLine();
-                        Console.WriteLine("la nota de " + nombre + " es:" + estudiantes[nombre]);
+                        Console.WriteLine("ingrese el codigo de la ciudad que desea ver");
+                        int.TryParse(Console.ReadLine(),out codigo);
+                        Console.WriteLine("la ciudad es:" + postal[codigo]);
 
 
                         break;
